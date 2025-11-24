@@ -6,5 +6,9 @@ public class ChatBot {
         java.util.Scanner sc = new java.util.Scanner(System.in);
         System.out.println("Hello! My name is " + botName + ".");
         System.out.println("I was created in " + birthYear + ".");
+
+        System.out.println("Please, remind me your name.");
+        String yourName = sc.nextLine();
+        System.out.println("What a great name you have, " + yourName + "!");
     }
 }
