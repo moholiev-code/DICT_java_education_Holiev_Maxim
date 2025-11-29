@@ -3,12 +3,12 @@ import java.util.Scanner;
 public class Hangman {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        String[] words = {"python", "java", "javascript", "kotlin"};
+        String word = words[new Random().nextInt(words.length)];
 
         System.out.println("HANGMAN");
         System.out.print("Guess the word: > ");
-
         String guess = sc.nextLine();
-        String word = "java";
 
         if (guess.equals(word)) {
             System.out.println("You survived!");
