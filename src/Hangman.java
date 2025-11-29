@@ -7,8 +7,9 @@ public class Hangman {
 
     public static void main(String[] args) {
         System.out.println("HANGMAN");
+
         while (true) {
-            System.out.print("Type \"play\" to play the game, \"exit\" to quit: ");
+            System.out.print("Type \"play\" to play the game, \"exit\" to quit: > ");
             String command = SC.nextLine().trim();
 
             if ("play".equals(command)) {
@@ -46,7 +47,6 @@ public class Hangman {
                 System.out.println("Please enter a lowercase English letter");
                 continue;
             }
-
             if (correctGuessed.contains(c) || wrongGuessed.contains(c)) {
                 System.out.println("You've already guessed this letter");
                 continue;
