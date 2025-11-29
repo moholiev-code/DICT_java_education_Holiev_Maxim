@@ -47,11 +47,8 @@ public class Hangman {
                 continue;
             }
 
-            boolean alreadyGuessed = correctGuessed.contains(c) || wrongGuessed.contains(c);
-
-            if (alreadyGuessed) {
-                System.out.println("No improvements");
-                lives--;
+            if (correctGuessed.contains(c) || wrongGuessed.contains(c)) {
+                System.out.println("You've already guessed this letter");
                 continue;
             }
 
@@ -68,7 +65,7 @@ public class Hangman {
                 if (String.valueOf(masked).equals(word)) {
                     System.out.println();
                     System.out.println(String.valueOf(masked));
-                    System.out.println("You guessed the word!");
+                    System.out.println("You guessed the word " + word + "!");
                     System.out.println("You survived!");
                     return;
                 }
