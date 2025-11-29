@@ -1,12 +1,13 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class Hangman {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        String[] words = {"python", "java", "javascript", "kotlin"};
+        String word = words[new Random().nextInt(words.length)];
         System.out.println("HANGMAN");
         System.out.println("The game will be available soon.");
         String guess = sc.nextLine();
-        String word = "java";
 
         if (guess.equals(word)) {
             System.out.println("You survived!");
