@@ -1,45 +1,91 @@
 import java.util.*;
 
 public class Hangman {
+    private static final String[] WORDS = {"python", "java", "javascript", "kotlin"};
+    private static final int MAX_LIVES = 8;
+    private static final Scanner SC = new Scanner(System.in);
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String[] words = {"python", "java", "javascript", "kotlin"};
-        String word = words[new Random().nextInt(words.length)];
-
-        char[] hidden = new char[word.length()];
-        Arrays.fill(hidden, '-');
-
-        Set<Character> guessed = new HashSet<>();
-
         System.out.println("HANGMAN");
-        int attempts = 8;
+        while (true) {
+            System.out.print("Type \"play\" to play the game, \"exit\" to quit: ");
+            String command = SC.nextLine().trim();
 
-        while (attempts > 0) {
-            System.out.println(hidden);
+            if ("play".equals(command)) {
+                playGame();
+            } else if ("exit".equals(command)) {
+                break;
+            }
+        }
+    }
+
+    private static void playGame() {
+        String word = chooseRandomWord();
+        char[] masked = new char[word.length()];
+        Arrays.fill(masked, '-');
+
+        Set<Character> correctGuessed = new HashSet<>();
+        Set<Character> wrongGuessed = new HashSet<>();
+
+        int lives = MAX_LIVES;
+
+        while (lives > 0) {
+            System.out.println();
+            System.out.println(String.valueOf(masked));
             System.out.print("Input a letter: > ");
-            char c = sc.next().charAt(0);
+            String input = SC.nextLine();
+
+            if (input.length() != 1) {
+                System.out.println("You should input a single letter");
+                continue;
+            }
+
+            char c = input.charAt(0);
+
+            if (c < 'a' || c > 'z') {
+                System.out.println("Please enter a lowercase English letter");
+                continue;
+            }
+
+            boolean alreadyGuessed = correctGuessed.contains(c) || wrongGuessed.contains(c);
+
+            if (alreadyGuessed) {
+                System.out.println("No improvements");
+                lives--;
+                continue;
+            }
 
             boolean found = false;
-
             for (int i = 0; i < word.length(); i++) {
                 if (word.charAt(i) == c) {
-                    hidden[i] = c;
+                    masked[i] = c;
                     found = true;
                 }
             }
 
-            if (!found) {
+            if (found) {
+                correctGuessed.add(c);
+                if (String.valueOf(masked).equals(word)) {
+                    System.out.println();
+                    System.out.println(String.valueOf(masked));
+                    System.out.println("You guessed the word!");
+                    System.out.println("You survived!");
+                    return;
+                }
+            } else {
+                wrongGuessed.add(c);
                 System.out.println("That letter doesn't appear in the word");
-            }
-
-            attempts--;
-
-            if (String.valueOf(hidden).equals(word)) {
-                break;
+                lives--;
             }
         }
 
-        System.out.println("Thanks for playing!");
-        System.out.println("We'll see how well you did in the next stage");
+        System.out.println();
+        System.out.println(String.valueOf(masked));
+        System.out.println("You lost!");
+    }
+
+    private static String chooseRandomWord() {
+        Random rnd = new Random();
+        return WORDS[rnd.nextInt(WORDS.length)];
     }
 }
