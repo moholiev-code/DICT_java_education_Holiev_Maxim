@@ -5,6 +5,7 @@ public class Hangman {
         Scanner sc = new Scanner(System.in);
         String[] words = {"python", "java", "javascript", "kotlin"};
         String word = words[new Random().nextInt(words.length)];
+        String hint = word.substring(0, 2) + "-".repeat(word.length() - 2);
         System.out.println("HANGMAN");
         System.out.println("The game will be available soon.");
         String guess = sc.nextLine();
