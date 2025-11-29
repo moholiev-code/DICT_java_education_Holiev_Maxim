@@ -7,8 +7,9 @@ public class Hangman {
 
     public static void main(String[] args) {
         System.out.println("HANGMAN");
+
         while (true) {
-            System.out.print("Type \"play\" to play the game, \"exit\" to quit: ");
+            System.out.print("Type \"play\" to play the game, \"exit\" to quit: > ");
             String command = SC.nextLine().trim();
 
             if ("play".equals(command)) {
@@ -52,6 +53,7 @@ public class Hangman {
                 continue;
             }
 
+
             boolean found = false;
             for (int i = 0; i < word.length(); i++) {
                 if (word.charAt(i) == c) {
@@ -75,6 +77,7 @@ public class Hangman {
                 lives--;
             }
         }
+
 
         System.out.println();
         System.out.println(String.valueOf(masked));
