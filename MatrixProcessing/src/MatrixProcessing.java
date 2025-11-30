@@ -13,7 +13,6 @@ class Matrix {
 
     public int getRows() { return rows; }
     public int getCols() { return cols; }
-    public double[][] getData() { return data; }
     public void read(Scanner sc) {
         for (int i = 0; i < rows; i++)
             for (int j = 0; j < cols; j++)
@@ -118,6 +117,17 @@ class Matrix {
         }
         return minor;
     }
+    public Matrix inverse() {
+        if (rows != cols) throw new IllegalStateException("Matrix must be square");
+        double det = determinant();
+        if (det == 0) return null;
+        Matrix cofactors = new Matrix(rows, cols);
+        for (int i = 0; i < rows; i++)
+            for (int j = 0; j < cols; j++)
+                cofactors.data[i][j] = Math.pow(-1, i+j) * detRecursive(minor(data, i, j));
+        Matrix adjugate = cofactors.transposeMain(); // транспонируем кофакторную матрицу
+        return adjugate.multiplyByConstant(1.0/det);
+    }
 
     public static Matrix readMatrix(Scanner sc) {
         int r = sc.nextInt();
@@ -138,6 +148,7 @@ public class MatrixProcessing {
             System.out.println("3. Multiply matrices");
             System.out.println("4. Transpose matrix");
             System.out.println("5. Calculate a determinant");
+            System.out.println("6. Inverse matrix");
             System.out.println("0. Exit");
             System.out.print("Your choice: > ");
             int choice = sc.nextInt();
@@ -209,6 +220,20 @@ public class MatrixProcessing {
                     double det = m.determinant();
                     if (det == (long)det) System.out.println((long)det);
                     else System.out.println(det);
+                }
+                case 6 -> {
+                    System.out.print("Enter matrix size: > ");
+                    Matrix m = Matrix.readMatrix(sc);
+                    if (m.getRows() != m.getCols()) {
+                        System.out.println("This matrix doesn't have an inverse.");
+                        continue;
+                    }
+                    Matrix inv = m.inverse();
+                    if (inv == null) System.out.println("This matrix doesn't have an inverse.");
+                    else {
+                        System.out.println("The result is:");
+                        inv.print();
+                    }
                 }
                 default -> System.out.println("Invalid choice. Try again.");
             }
