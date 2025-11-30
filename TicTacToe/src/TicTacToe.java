@@ -1,58 +1,73 @@
 import java.util.*;
 public class TicTacToe {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
 
         System.out.print("Enter cells: ");
-        String cells = sc.nextLine();
-        char[] c = cells.toCharArray();
-
-        printGrid(c);
-
-        evaluate(c);
-    }
-    static void printGrid(char[] c) {
-        System.out.println("---------");
-        System.out.println("| " + c[0] + " " + c[1] + " " + c[2] + " |");
-        System.out.println("| " + c[3] + " " + c[4] + " " + c[5] + " |");
-        System.out.println("| " + c[6] + " " + c[7] + " " + c[8] + " |");
-        System.out.println("---------");
-    }
-    static void evaluate(char[] c) {
-        int xCount = 0;
-        int oCount = 0;
-
-        for (char ch : c) {
-            if (ch == 'X') xCount++;
-            if (ch == 'O') oCount++;
+        String line = scanner.nextLine();
+        if (line.length() < 9) {
+            line = String.format("%-9s", line).replace(' ', '_');
+        } else if (line.length() > 9) {
+            line = line.substring(0, 9);
         }
 
-        boolean xWins = checkWin(c, 'X');
-        boolean oWins = checkWin(c, 'O');
-
-        if (Math.abs(xCount - oCount) > 1) {
-            System.out.println("Impossible");
-        } else if (xWins && oWins) {
-            System.out.println("Impossible");
-        } else if (xWins) {
-            System.out.println("X wins");
-        } else if (oWins) {
-            System.out.println("O wins");
-        } else if (new String(c).contains("_")) {
-            System.out.println("Game not finished");
-        } else {
-            System.out.println("Draw");
+        char[][] board = new char[3][3];
+        for (int i = 0; i < 9; i++) {
+            char ch = line.charAt(i);
+            if (ch == '_' || ch == ' ') ch = ' ';
+            board[i / 3][i % 3] = ch;
         }
+
+        printBoard(board);
+
+        while (true) {
+            System.out.print("Enter the coordinates: ");
+            String input = scanner.nextLine().trim();
+            String[] parts = input.split("\\s+");
+            if (parts.length != 2) {
+                System.out.println("You should enter numbers!");
+                continue;
+            }
+
+            int x, y;
+            try {
+                x = Integer.parseInt(parts[0]);
+                y = Integer.parseInt(parts[1]);
+            } catch (NumberFormatException e) {
+                System.out.println("You should enter numbers!");
+                continue;
+            }
+
+            if (x < 1 || x > 3 || y < 1 || y > 3) {
+                System.out.println("Coordinates should be from 1 to 3!");
+                continue;
+            }
+
+            int row = y - 1;
+            int col = x - 1;
+
+            if (board[row][col] != ' ') {
+                System.out.println("This cell is occupied! Choose another one!");
+                continue;
+            }
+
+            board[row][col] = 'X';
+            break;
+        }
+
+        printBoard(board);
     }
 
-    static boolean checkWin(char[] c, char p) {
-        return (c[0] == p && c[1] == p && c[2] == p) ||
-                (c[3] == p && c[4] == p && c[5] == p) ||
-                (c[6] == p && c[7] == p && c[8] == p) ||
-                (c[0] == p && c[3] == p && c[6] == p) ||
-                (c[1] == p && c[4] == p && c[7] == p) ||
-                (c[2] == p && c[5] == p && c[8] == p) ||
-                (c[0] == p && c[4] == p && c[8] == p) ||
-                (c[2] == p && c[4] == p && c[6] == p);
+    private static void printBoard(char[][] b) {
+        System.out.println("---------");
+        for (int i = 0; i < 3; i++) {
+            System.out.print("| ");
+            for (int j = 0; j < 3; j++) {
+                char ch = b[i][j];
+                System.out.print((ch == ' ' ? '_' : ch) + " ");
+            }
+            System.out.println("|");
+        }
+        System.out.println("---------");
     }
 }
