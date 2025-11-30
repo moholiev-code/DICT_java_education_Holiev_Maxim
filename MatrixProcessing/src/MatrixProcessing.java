@@ -1,8 +1,8 @@
 import java.util.*;
 
 class Matrix {
-    private int rows;
-    private int cols;
+    private final int rows;
+    private final int cols;
     private double[][] data;
 
     public Matrix(int rows, int cols) {
@@ -21,24 +21,29 @@ class Matrix {
                 data[i][j] = sc.nextDouble();
     }
 
-    public Matrix add(Matrix other) {
-        if (rows != other.rows || cols != other.cols)
-            return null;
-
+    public void print() {
+        for (double[] row : data) {
+            for (double v : row) {
+                if (v == (long)v) System.out.print((long)v + " ");
+                else System.out.printf("%.2f ", v);
+            }
+            System.out.println();
+        }
+    }
+    public Matrix multiplyByConstant(double k) {
         Matrix result = new Matrix(rows, cols);
         for (int i = 0; i < rows; i++)
             for (int j = 0; j < cols; j++)
-                result.data[i][j] = data[i][j] + other.data[i][j];
-
+                result.data[i][j] = data[i][j] * k;
         return result;
     }
 
-    public void print() {
-        for (double[] row : data) {
-            for (double v : row)
-                System.out.print((v % 1 == 0 ? (int)v : v) + " ");
-            System.out.println();
-        }
+    public static Matrix readMatrix(Scanner sc) {
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        Matrix m = new Matrix(r, c);
+        m.read(sc);
+        return m;
     }
 }
 
@@ -46,20 +51,15 @@ public class MatrixProcessing {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int r1 = sc.nextInt(), c1 = sc.nextInt();
-        Matrix A = new Matrix(r1, c1);
-        A.read(sc);
+        System.out.print("Enter size of matrix: > ");
+        Matrix a = Matrix.readMatrix(sc);
 
-        int r2 = sc.nextInt(), c2 = sc.nextInt();
-        Matrix B = new Matrix(r2, c2);
-        B.read(sc);
+        System.out.print("Enter constant: > ");
+        double k = sc.nextDouble();
 
-        Matrix sum = A.add(B);
+        Matrix result = a.multiplyByConstant(k);
 
-        if (sum == null) {
-            System.out.println("ERROR");
-        } else {
-            sum.print();
-        }
+        System.out.println("The result is:");
+        result.print();
     }
 }
