@@ -14,7 +14,6 @@ class Matrix {
     public int getRows() { return rows; }
     public int getCols() { return cols; }
     public double[][] getData() { return data; }
-
     public void read(Scanner sc) {
         for (int i = 0; i < rows; i++)
             for (int j = 0; j < cols; j++)
@@ -57,6 +56,37 @@ class Matrix {
         return result;
     }
 
+    public Matrix transposeMain() {
+        Matrix result = new Matrix(cols, rows);
+        for (int i = 0; i < rows; i++)
+            for (int j = 0; j < cols; j++)
+                result.data[j][i] = data[i][j];
+        return result;
+    }
+
+    public Matrix transposeSide() {
+        Matrix result = new Matrix(cols, rows);
+        for (int i = 0; i < rows; i++)
+            for (int j = 0; j < cols; j++)
+                result.data[cols - 1 - j][rows - 1 - i] = data[i][j];
+        return result;
+    }
+
+    public Matrix transposeVertical() {
+        Matrix result = new Matrix(rows, cols);
+        for (int i = 0; i < rows; i++)
+            for (int j = 0; j < cols; j++)
+                result.data[i][cols - 1 - j] = data[i][j];
+        return result;
+    }
+    public Matrix transposeHorizontal() {
+        Matrix result = new Matrix(rows, cols);
+        for (int i = 0; i < rows; i++)
+            for (int j = 0; j < cols; j++)
+                result.data[rows - 1 - i][j] = data[i][j];
+        return result;
+    }
+
     public static Matrix readMatrix(Scanner sc) {
         int r = sc.nextInt();
         int c = sc.nextInt();
@@ -74,6 +104,7 @@ public class MatrixProcessing {
             System.out.println("1. Add matrices");
             System.out.println("2. Multiply matrix by a constant");
             System.out.println("3. Multiply matrices");
+            System.out.println("4. Transpose matrix");
             System.out.println("0. Exit");
             System.out.print("Your choice: > ");
             int choice = sc.nextInt();
@@ -112,6 +143,28 @@ public class MatrixProcessing {
                         System.out.println("The result is:");
                         product.print();
                     }
+                }
+                case 4 -> {
+                    System.out.println("1. Main diagonal");
+                    System.out.println("2. Side diagonal");
+                    System.out.println("3. Vertical line");
+                    System.out.println("4. Horizontal line");
+                    System.out.print("Your choice: > ");
+                    int tChoice = sc.nextInt();
+                    System.out.print("Enter matrix size: > ");
+                    Matrix m = Matrix.readMatrix(sc);
+                    Matrix result;
+                    switch (tChoice) {
+                        case 1 -> result = m.transposeMain();
+                        case 2 -> result = m.transposeSide();
+                        case 3 -> result = m.transposeVertical();
+                        case 4 -> result = m.transposeHorizontal();
+                        default -> {
+                            System.out.println("Invalid choice."); continue;
+                        }
+                    }
+                    System.out.println("The result is:");
+                    result.print();
                 }
                 default -> System.out.println("Invalid choice. Try again.");
             }
