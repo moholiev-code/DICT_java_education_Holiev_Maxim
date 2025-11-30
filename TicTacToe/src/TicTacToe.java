@@ -3,27 +3,18 @@ public class TicTacToe {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter cells: ");
-        String line = scanner.nextLine();
-        if (line.length() < 9) {
-            line = String.format("%-9s", line).replace(' ', '_');
-        } else if (line.length() > 9) {
-            line = line.substring(0, 9);
-        }
-
         char[][] board = new char[3][3];
-        for (int i = 0; i < 9; i++) {
-            char ch = line.charAt(i);
-            if (ch == '_' || ch == ' ') ch = ' ';
-            board[i / 3][i % 3] = ch;
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) board[i][j] = ' ';
         }
 
         printBoard(board);
 
+        char current = 'X';
         while (true) {
             System.out.print("Enter the coordinates: ");
-            String input = scanner.nextLine().trim();
-            String[] parts = input.split("\\s+");
+            String line = scanner.nextLine().trim();
+            String[] parts = line.split("\\s+");
             if (parts.length != 2) {
                 System.out.println("You should enter numbers!");
                 continue;
@@ -43,19 +34,31 @@ public class TicTacToe {
                 continue;
             }
 
-            int row = y - 1;
-            int col = x - 1;
+            int row = y - 1; // вторая координата — строка (сверху вниз)
+            int col = x - 1; // первая — столбец (слева направо)
 
             if (board[row][col] != ' ') {
                 System.out.println("This cell is occupied! Choose another one!");
                 continue;
             }
 
-            board[row][col] = 'X';
-            break;
-        }
+            board[row][col] = current;
+            printBoard(board);
 
-        printBoard(board);
+            // Проверяем состояние: победа или ничья
+            if (isWinner(board, current)) {
+                System.out.println(current + " wins");
+                break;
+            }
+
+            if (isDraw(board)) {
+                System.out.println("Draw");
+                break;
+            }
+
+            // меняем игрока
+            current = (current == 'X') ? 'O' : 'X';
+        }
     }
 
     private static void printBoard(char[][] b) {
@@ -69,5 +72,27 @@ public class TicTacToe {
             System.out.println("|");
         }
         System.out.println("---------");
+    }
+
+    private static boolean isWinner(char[][] b, char p) {
+        for (int i = 0; i < 3; i++) {
+            if (b[i][0] == p && b[i][1] == p && b[i][2] == p) return true;
+        }
+        for (int j = 0; j < 3; j++) {
+            if (b[0][j] == p && b[1][j] == p && b[2][j] == p) return true;
+        }
+        if (b[0][0] == p && b[1][1] == p && b[2][2] == p) return true;
+        if (b[0][2] == p && b[1][1] == p && b[2][0] == p) return true;
+
+        return false;
+    }
+
+    private static boolean isDraw(char[][] b) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (b[i][j] == ' ') return false;
+            }
+        }
+        return true;
     }
 }
