@@ -3,7 +3,7 @@ import java.util.*;
 class Matrix {
     private final int rows;
     private final int cols;
-    private double[][] data;
+    private final double[][] data;
 
     public Matrix(int rows, int cols) {
         this.rows = rows;
@@ -55,7 +55,6 @@ class Matrix {
                     result.data[i][j] += data[i][k] * b.data[k][j];
         return result;
     }
-
     public Matrix transposeMain() {
         Matrix result = new Matrix(cols, rows);
         for (int i = 0; i < rows; i++)
@@ -87,6 +86,39 @@ class Matrix {
         return result;
     }
 
+    public double determinant() {
+        if (rows != cols) throw new IllegalStateException("Matrix must be square");
+        return detRecursive(data);
+    }
+
+    private double detRecursive(double[][] m) {
+        int n = m.length;
+        if (n == 1) return m[0][0];
+        if (n == 2) return m[0][0]*m[1][1] - m[0][1]*m[1][0];
+        double det = 0;
+        for (int j = 0; j < n; j++) {
+            det += Math.pow(-1, j) * m[0][j] * detRecursive(minor(m, 0, j));
+        }
+        return det;
+    }
+
+    private double[][] minor(double[][] m, int row, int col) {
+        int n = m.length;
+        double[][] minor = new double[n-1][n-1];
+        int r = 0;
+        for (int i = 0; i < n; i++) {
+            if (i == row) continue;
+            int c = 0;
+            for (int j = 0; j < n; j++) {
+                if (j == col) continue;
+                minor[r][c] = m[i][j];
+                c++;
+            }
+            r++;
+        }
+        return minor;
+    }
+
     public static Matrix readMatrix(Scanner sc) {
         int r = sc.nextInt();
         int c = sc.nextInt();
@@ -105,6 +137,7 @@ public class MatrixProcessing {
             System.out.println("2. Multiply matrix by a constant");
             System.out.println("3. Multiply matrices");
             System.out.println("4. Transpose matrix");
+            System.out.println("5. Calculate a determinant");
             System.out.println("0. Exit");
             System.out.print("Your choice: > ");
             int choice = sc.nextInt();
@@ -165,6 +198,17 @@ public class MatrixProcessing {
                     }
                     System.out.println("The result is:");
                     result.print();
+                }
+                case 5 -> {
+                    System.out.print("Enter matrix size: > ");
+                    Matrix m = Matrix.readMatrix(sc);
+                    if (m.getRows() != m.getCols()) {
+                        System.out.println("Determinant can only be calculated for square matrix.");
+                        continue;
+                    }
+                    double det = m.determinant();
+                    if (det == (long)det) System.out.println((long)det);
+                    else System.out.println(det);
                 }
                 default -> System.out.println("Invalid choice. Try again.");
             }
