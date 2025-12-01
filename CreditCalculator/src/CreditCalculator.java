@@ -42,35 +42,34 @@ public class CreditCalculator {
         double i = interest / 100 / 12;
 
         if ("diff".equals(type)) {
-            if (principal == null || periods == null) {
+
+            if (principal == null || periods == null || payment != null) {
                 System.out.println("Incorrect parameters");
                 return;
             }
 
-            if (payment != null) { // diff не може мати payment
-                System.out.println("Incorrect parameters");
-                return;
-            }
-
-            int totalPayment = 0;
+            int total = 0;
 
             for (int m = 1; m <= periods; m++) {
-                int diffPayment = (int) Math.ceil(
-                        principal / (double) periods + i * (principal - (principal * (m - 1) / (double) periods))
+                int diff = (int) Math.ceil(
+                        principal / (double) periods
+                                + i * (principal - (principal * (m - 1) / (double) periods))
                 );
-
-                totalPayment += diffPayment;
-                System.out.println("Month " + m + ": payment is " + diffPayment);
+                total += diff;
+                System.out.println("Month " + m + ": payment is " + diff);
             }
 
-            System.out.println("Overpayment = " + (totalPayment - principal));
+            System.out.println("Overpayment = " + (total - principal));
             return;
         }
 
         if ("annuity".equals(type)) {
 
             if (principal != null && periods != null && payment == null) {
-                double annuity = principal * (i * Math.pow(1 + i, periods)) / (Math.pow(1 + i, periods) - 1);
+
+                double pow = Math.pow(1 + i, periods);
+                double annuity = principal * (i * pow) / (pow - 1);
+
                 int result = (int) Math.ceil(annuity);
 
                 System.out.println("Your monthly payment = " + result);
@@ -82,7 +81,9 @@ public class CreditCalculator {
                 double n = Math.log(payment / (payment - i * principal)) / Math.log(1 + i);
                 int months = (int) Math.ceil(n);
 
-                System.out.println("It will take " + months + " months to repay this loan!");
+                String formatted = formatMonths(months);
+
+                System.out.println("It will take " + formatted + " to repay this loan!");
                 System.out.println("Overpayment = " + (months * payment - principal));
                 return;
             }
@@ -98,5 +99,27 @@ public class CreditCalculator {
         }
 
         System.out.println("Incorrect parameters");
+    }
+
+    private String formatMonths(int totalMonths) {
+        int years = totalMonths / 12;
+        int months = totalMonths % 12;
+
+        StringBuilder sb = new StringBuilder();
+
+        if (years > 0) {
+            sb.append(years).append(" ").append(years == 1 ? "year" : "years");
+        }
+
+        if (months > 0) {
+            if (years > 0) sb.append(" and ");
+            sb.append(months).append(" ").append(months == 1 ? "month" : "months");
+        }
+
+        if (years == 0 && months == 0) {
+            return "0 months";
+        }
+
+        return sb.toString();
     }
 }
